@@ -244,7 +244,7 @@ If Taste Skill helps you, consider sponsoring:
 
 ## Security
 
-Last audit: 2026-11-05. 8 tools run (gitleaks, trufflehog, semgrep, bandit, trivy, osv-scanner, mcp-exfil-scan, config-audit). Findings: no CVEs, no live secrets; 7 gitleaks hits are false positives (git revision SHAs in an old upstream branch). Fixes: none needed; merge accepted upstream deletion of the old inspect/assets/scenes scripts that carried prior known issues. Remaining: unpinned CI yaml install. Details in SECURITY_REPORT.md.
+Last audit: 2026-11-23. 6 checks run (gitleaks, semgrep, bandit, trivy, osv-scanner, manual review of new scripts). Findings: no CVEs, no live secrets; 7 gitleaks hits are false positives (git revision SHAs in an old upstream branch). Fixes: none needed. Remaining: unpinned CI yaml install. Details in SECURITY_REPORT.md.
 
 ## License
 

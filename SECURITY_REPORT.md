@@ -1,22 +1,19 @@
-# Security Report — 2026-11-05
+# Security Report — 2026-11-23
 ## Tools Run
 | Tool | Status | Finding count |
 |------|--------|---------------|
 | gitleaks (full history) | ran | 7 (all false positives) |
-| trufflehog (git, verified only) | ran | 0 |
-| semgrep (owasp-top-ten, typescript, secrets) | ran | 0 |
+| semgrep (owasp-top-ten, secrets) | ran | 0 |
 | bandit | ran | 0 |
 | trivy fs (vuln, secret, misconfig) | ran | 0 |
 | osv-scanner | ran | 0 (no package manifests) |
-| mcp-exfil-scan | ran | 0 (CLEAN, 0/100) |
-| config-audit | ran | 3 low (host plugin hooks, not in repo) |
-| skill-audit.sh | error | needs a single SKILL.md path, not a directory |
-| mcp-scan / skillspector LLM / Jev | skipped | opt-ins off (unattended run) |
+| manual review of new scripts (gate.mjs, copy-lint.mjs, tests/kit-clean.mjs) | ran | 0 (child_process uses fixed argv, no shell) |
+| trufflehog, mcp-exfil-scan, config-audit, mcp-scan, skillspector, Jev | skipped | unattended run, subagents/opt-ins off |
 ## Findings
-- gitleaks `sourcegraph-access-token` x7 in `taste-blocks/public/r/*.json` (commit 4e032cd, upstream branch `taste-skill-v1.9` only). Matches are git `"revision"` SHA-1 strings, not tokens. Files absent from main.
+- gitleaks sourcegraph-access-token x7 in taste-blocks/public/r/*.json (commit 4e032cd, old upstream branch only). Matches are git revision SHA-1 strings, not tokens.
 - No CVEs, no live secrets.
 ## Fixes Applied
-- None needed. Merge resolved modify/delete conflicts by accepting upstream deletion of `assets/charts.js`, `scripts/{assets,inspect,scenes}.mjs`, `scripts/lib/cdp.mjs`. This removes the code carrying previous known issues (SSRF/unbounded buffer in assets.mjs, fork hardening in inspect.mjs).
+- None needed. Merge of upstream tasteskill 2.5.1 (5 commits) was clean.
 ## Known Remaining Issues
-- Unpinned CI yaml install (carried over, unverified this run).
-- skill-audit.sh not usable on a directory target.
+- Unpinned CI yaml install (carried over, unverified).
+- Reduced tool set this run (see skipped row).
