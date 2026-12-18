@@ -710,7 +710,7 @@ If Taste Skill helps you, consider sponsoring:
 
 ## Security
 
-Last audit: 2026-11-27. 11 tools run (gitleaks, trufflehog, semgrep, trivy, osv-scanner, bandit, config-audit, skill-audit, mcp-exfil-scan, skillspector on `SKILL.md` only, manual SVG check). Findings: no CVEs, no verified secrets; 7 gitleaks and 16 trufflehog hits are false positives (hashes and commit SHAs in an old upstream branch). Fixes: none needed. Remaining: CI installs `yaml@2.6.1` at run time without an integrity lock. Details in SECURITY_REPORT.md.
+Last audit: 2026-12-18. 4 tools run (gitleaks, trivy, osv-scanner, semgrep); the rest of the usual set was skipped in an unattended run. Findings: 2 semgrep warnings (mutable action tags in `check-skills.yml`), no CVEs, no secrets. Fixes: both actions pinned to commit SHAs. Details in SECURITY_REPORT.md.
 
 ## License
 
